@@ -9,8 +9,7 @@
 - A avaliação deverá ser realizada individualmente.
 - Não é permitido o uso do celular durante a realização da atividade.
 - Não é permitido o uso de nenhum tipo de auxílio de IA (Inteligencia Artificial);
-- Conceitos de entrada e saída de dados, variáveis, operadores e estruturas condicionais.
-- A entrega deverá ser feita no AVA, enviando apenas o link do repositório do github.
+- Frontend HTML, CSS e Javascript
 
 ## Passo-a-Passo (Clonar e Entrega)
 
