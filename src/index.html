@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
     <header class="cabecalho">
         <div class="largura">
@@ -67,8 +69,9 @@
             </div>
 
             <div class="acoes-formulario">
-                <button id="botao-cadastrar" type="button">Cadastrar oficina</button>
-                <button id="botao-cancelar" type="button" class="secundario" hidden>Cancelar edição</button>
+                <button onclick="cadastrarOficina()" id="botao-cadastrar" type="button">Cadastrar oficina</button>
+                <button onclick="salvarAlteracoes()" id="botao-salvar" type="button" class="hidden">Salvar</button>
+                <button onclick="cancelarEdicao()" id="botao-cancelar" type="button" class="secundario hidden">Cancelar edição</button>
             </div>
             <p id="mensagem" role="status"></p>
         </section>
@@ -93,4 +96,5 @@
         </li>
     </template>
 </body>
+
 </html>
