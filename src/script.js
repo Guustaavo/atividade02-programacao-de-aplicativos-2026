@@ -22,12 +22,13 @@ let oficinas = [
 ];
 
 let id = 3;
+let idEmEdicao = null;
 
 function mostrarOficinas() {
   const listaOficinas = document.getElementById("lista-oficinas");
 
   listaOficinas.innerHTML = "";
-  oficinas.forEach(oficina => {
+  oficinas.forEach((oficina) => {
     const dataFormatada = oficina.data.split("-").reverse().join("/");
     listaOficinas.innerHTML += `
     <li>
@@ -37,12 +38,22 @@ function mostrarOficinas() {
       <p class="detalhes">${oficina.cargaHoraria} - ${oficina.vagas}</p>
       <p>${oficina.descricao}</p>
       <div class="funcoes">
-        <button onclick="atualizarOficina('${oficina.nome}')">Atualizar</button>
-        <button onclick="excluirOficina('${oficina.nome}')">Deletar</button>
+        <button onclick="atualizarOficina(${oficina.id})">Atualizar</button>
+        <button onclick="excluirOficina(${oficina.id})">Deletar</button>
       </div>
     </li>
     `;
-  })
+  });
+}
+
+function limparFormulario() {
+  document.getElementById("nome").value = "";
+  document.getElementById("categoria").value = "";
+  document.getElementById("data").value = "";
+  document.getElementById("descricao").value = "";
+  document.getElementById("turno").value = "";
+  document.getElementById("vagas").value = "";
+  document.getElementById("carga-horaria").value = "";
 }
 
 function cadastrarOficina() {
@@ -53,6 +64,11 @@ function cadastrarOficina() {
   var turno = document.getElementById("turno").value;
   var vagas = document.getElementById("vagas").value;
   var cargaHoraria = document.getElementById("carga-horaria").value;
+
+  if (!nome || !categoria || !vagas || !data || !turno || !cargaHoraria) {
+    alert("Preencha os campos antes de prosseguir! ⚠️");
+    return;
+  }
 
   var novaOficina = {
     id: id,
@@ -65,39 +81,30 @@ function cadastrarOficina() {
     descricao,
   };
 
-  id++
-
-  if (!nome || !categoria || !vagas || !data || !turno || !cargaHoraria) {
-    alert("Preencha os campos antes de prosseguir! ⚠️");
-    return;
-  }
-
-  document.getElementById("nome").value = "";
-  document.getElementById("categoria").value = "";
-  document.getElementById("data").value = "";
-  document.getElementById("descricao").value = "";
-  document.getElementById("turno").value = "";
-  document.getElementById("vagas").value = "";
-  document.getElementById("carga-horaria").value = "";
+  id++; // Incrementa o ID apenas quando o cadastro é validado com sucesso
 
   oficinas.push(novaOficina);
 
+  limparFormulario();
   mostrarOficinas();
 }
 
-function excluirOficina(nome) {
-  var deletar = confirm("Deseja mesmo apagar o cadastro da oficina " + nome + "? ⚠️");
+function excluirOficina(idOficina) {
+  var oficina = oficinas.find((item) => item.id === idOficina);
+  var deletar = confirm("Deseja mesmo apagar o cadastro da oficina " + oficina.nome + "? ⚠️");
 
   if (!deletar) {
     return;
   }
-  oficinas = oficinas.filter(item => item.nome !== nome);
+  oficinas = oficinas.filter((item) => item.id !== idOficina);
   mostrarOficinas();
 }
 
-function atualizarOficina(nome) {
+function atualizarOficina(idOficina) {
+  var i = oficinas.findIndex((item) => item.id === idOficina);
+  if (i === -1) return;
 
-  var i = oficinas.findIndex(item => item.nome === nome);
+  idEmEdicao = idOficina;
 
   document.getElementById("nome").value = oficinas[i].nome;
   document.getElementById("categoria").value = oficinas[i].categoria;
@@ -113,7 +120,6 @@ function atualizarOficina(nome) {
 }
 
 function salvarAlteracoes() {
-
   var nome = document.getElementById("nome").value;
   var categoria = document.getElementById("categoria").value;
   var data = document.getElementById("data").value;
@@ -122,13 +128,27 @@ function salvarAlteracoes() {
   var vagas = document.getElementById("vagas").value;
   var cargaHoraria = document.getElementById("carga-horaria").value;
 
-  document.getElementById("nome").value = "";
-  document.getElementById("categoria").value = "";
-  document.getElementById("data").value = "";
-  document.getElementById("descricao").value = "";
-  document.getElementById("turno").value = "";
-  document.getElementById("vagas").value = "";
-  document.getElementById("carga-horaria").value = "";
+  if (!nome || !categoria || !vagas || !data || !turno || !cargaHoraria) {
+    alert("Preencha os campos antes de prosseguir! ⚠️");
+    return;
+  }
+
+  var i = oficinas.findIndex((item) => item.id === idEmEdicao);
+  if (i !== -1) {
+    oficinas[i] = {
+      id: idEmEdicao,
+      nome,
+      categoria,
+      vagas,
+      data,
+      turno,
+      cargaHoraria,
+      descricao,
+    };
+  }
+
+  idEmEdicao = null;
+  limparFormulario();
 
   document.getElementById("botao-cadastrar").classList.remove("hidden");
   document.getElementById("botao-cancelar").classList.add("hidden");
@@ -138,19 +158,12 @@ function salvarAlteracoes() {
 }
 
 function cancelarEdicao() {
-  document.getElementById("nome").value = "";
-  document.getElementById("categoria").value = "";
-  document.getElementById("data").value = "";
-  document.getElementById("descricao").value = "";
-  document.getElementById("turno").value = "";
-  document.getElementById("vagas").value = "";
-  document.getElementById("carga-horaria").value = "";
+  idEmEdicao = null;
+  limparFormulario();
 
-  document.getElementById("botao-cadastrar").innerText = "Cadastrar oficina";
+  document.getElementById("botao-cadastrar").classList.remove("hidden");
+  document.getElementById("botao-salvar").classList.add("hidden");
   document.getElementById("botao-cancelar").classList.add("hidden");
-
-  document.getElementById("botao-cadastrar").classList.remove("editando");
 }
-
 
 mostrarOficinas();
